@@ -29,7 +29,7 @@ Prism Launcher is a free Minecraft launcher. It stores each copy of the game, ca
 
 1. Click "Add Instance" at the top left.
 2. Choose "Import" on the left.
-3. Paste this link into the text box: https://github.com/Geomitron/minecraft-server/releases/latest/download/prism-instance.zip
+3. Paste this link into the text box: https://github.com/Geomitron/building-planner/releases/latest/download/prism-instance.zip
 4. In the "Name" box at the top, change the name to "Server Pack".
 5. Click "OK". An instance named "Server Pack" appears.
 

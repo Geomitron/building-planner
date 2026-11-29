@@ -2,8 +2,7 @@
 
 Building Planner is a Fabric add-on for Minecraft 26.3. With it, the group plans builds together as one shared layer of
 ghost blocks that everyone on the server sees and edits live, then builds them by hand. Players draw with Effortless
-Building; Litematica draws the ghost blocks, out of sight. It hooks into unchanged copies of both. Geo's decisions
-behind it are in [plan.md](plan.md) ("Decisions").
+Building; Litematica draws the ghost blocks, out of sight. It hooks into unchanged copies of both.
 
 **What's built.** The server and the player pack run Building Planner 0.11.1, which has everything this spec
 describes. `OPEN:` marks a choice still Geo's, with the inbox request that asks it.
@@ -2692,8 +2691,8 @@ show:
 - A whole shape's real blocks at once, at a distance, need a server part. Effortless Building's own server places
   them (`network/PacketHandler.handlePlaceBuildMode`: within its reach of 32 in survival, taking the blocks from the
   player's inventory, with undo of 50 steps for each player in `utilities/UndoManager`), and its game alone places
-  nothing (issue #16, in [plan.md](plan.md) "Source evidence"). Building Planner's server part could place them the
-  same way.
+  nothing ([issue #16](https://github.com/Requios/effortless-building-multi/issues/16)). Building Planner's server
+  part could place them the same way.
 
 ### The add-on's licence
 
@@ -2708,7 +2707,7 @@ virtual screen with Mesa's software OpenGL, so nothing shows on the host. The cl
 `clienttest` source set, never in the add-on's jar) that runs commands from a file in the game folder: actions, waits
 for a state, and screenshots. Key presses and clicks are real ones, sent with xdotool. The results, the game logs and
 the screenshots go to a folder outside the repository. Each script below checks one part, with Planner1 and Planner2
-on the dev server; [plan.md](plan.md) says which build step makes or rewrites each.
+on the dev server.
 
 `step6.sh`, the layer:
 

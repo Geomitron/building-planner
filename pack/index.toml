@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "mods/building-planner.pw.toml"
-hash = "01c5ca4bcb3ac79daf080011b9c257ae435f0d2e979395dd21922911d29af2da"
+hash = "99d634fc7e706e1d657d1e9292d07dbd9fd48aab4eb66fe449ee4e51175c9eec"
 metafile = true
 
 [[files]]
