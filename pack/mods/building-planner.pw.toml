@@ -1,0 +1,8 @@
+name = "Building Planner"
+filename = "building-planner-0.11.1.jar"
+side = "both"
+
+[download]
+url = "https://github.com/Geomitron/minecraft-server/releases/download/building-planner-0.11.1/building-planner-0.11.1.jar"
+hash-format = "sha256"
+hash = "3225c8d58417b291916e9dcae34a6f2390600ee3c1cb1eef7cb715dbc4ee3757"

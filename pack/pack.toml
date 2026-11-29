@@ -1,0 +1,12 @@
+name = "Server Pack"
+version = "1.0.0"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "b2356d876118d706660ffdab849acdc85d89ee177cc5d2f0e2620796a1586770"
+
+[versions]
+fabric = "0.20.1"
+minecraft = "26.3"

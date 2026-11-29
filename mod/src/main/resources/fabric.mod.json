@@ -1,0 +1,25 @@
+{
+	"schemaVersion": 1,
+	"id": "buildingplanner",
+	"version": "${version}",
+	"name": "Building Planner",
+	"description": "Plan builds together using ghost blocks that everyone on the server can see.",
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["dev.buildingplanner.BuildingPlanner"],
+		"client": ["dev.buildingplanner.client.BuildingPlannerClient"]
+	},
+	"mixins": ["buildingplanner.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"litematica": "*",
+		"malilib": "*",
+		"effortlessbuilding": "*"
+	}
+}
