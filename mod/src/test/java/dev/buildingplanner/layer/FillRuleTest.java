@@ -124,6 +124,43 @@ class FillRuleTest {
 	}
 
 	@Test
+	void theReportedBambooTrapdoorsFill() {
+		BlockState ghost = Blocks.BAMBOO_TRAPDOOR.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,
+			Direction.SOUTH).setValue(BlockStateProperties.HALF, Half.TOP).setValue(BlockStateProperties.OPEN, false)
+			.setValue(BlockStateProperties.POWERED, false).setValue(BlockStateProperties.WATERLOGGED, false);
+		assertTrue(FillRule.fills(ghost.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.WEST), ghost));
+	}
+
+	@Test
+	void aClosedTrapdoorFillsWhicheverWayItFaces() {
+		BlockState ghost = Blocks.OAK_TRAPDOOR.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,
+			Direction.SOUTH).setValue(BlockStateProperties.OPEN, false);
+		for (Direction facing : Direction.Plane.HORIZONTAL) {
+			assertTrue(FillRule.fills(ghost.setValue(BlockStateProperties.HORIZONTAL_FACING, facing), ghost));
+		}
+		BlockState openGhost = ghost.setValue(BlockStateProperties.OPEN, true);
+		assertTrue(FillRule.fills(ghost.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.WEST), openGhost));
+	}
+
+	@Test
+	void anOpenTrapdoorFacingAnotherWayStays() {
+		BlockState ghost = Blocks.OAK_TRAPDOOR.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,
+			Direction.SOUTH).setValue(BlockStateProperties.OPEN, true);
+		assertFalse(FillRule.fills(ghost.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.WEST), ghost));
+		assertTrue(FillRule.fills(ghost.setValue(BlockStateProperties.POWERED, true), ghost));
+		BlockState closedGhost = ghost.setValue(BlockStateProperties.OPEN, false);
+		assertFalse(FillRule.fills(ghost.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.WEST), closedGhost));
+	}
+
+	@Test
+	void aClosedTrapdoorOfAnotherHalfStays() {
+		BlockState ghost = Blocks.OAK_TRAPDOOR.defaultBlockState().setValue(BlockStateProperties.HALF, Half.TOP)
+			.setValue(BlockStateProperties.OPEN, false);
+		assertFalse(FillRule.fills(ghost.setValue(BlockStateProperties.HALF, Half.BOTTOM).setValue(
+			BlockStateProperties.HORIZONTAL_FACING, Direction.WEST), ghost));
+	}
+
+	@Test
 	void aBedsOtherPartStays() {
 		BlockState foot = Blocks.STRAW_BED.defaultBlockState().setValue(BlockStateProperties.BED_PART, BedPart.FOOT);
 		assertFalse(FillRule.fills(foot.setValue(BlockStateProperties.BED_PART, BedPart.HEAD), foot));

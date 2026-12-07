@@ -4,7 +4,7 @@ Building Planner is a Fabric add-on for Minecraft 26.3. With it, the group plans
 ghost blocks that everyone on the server sees and edits live, then builds them by hand. Players draw with Effortless
 Building; Litematica draws the ghost blocks, out of sight. It hooks into unchanged copies of both.
 
-**What's built.** The server and the player pack run Building Planner 0.11.1, which has everything this spec
+**What's built.** The server and the player pack run Building Planner 0.11.2, which has everything this spec
 describes. `OPEN:` marks a choice still Geo's, with the inbox request that asks it.
 
 ## What players get
@@ -544,7 +544,9 @@ A ghost block leaves the layer once the real block at its position fills it, so 
 as planned, for everyone. A real block fills a ghost block when it's the same block placed the same way, whatever it
 connects to (809 Q1 C): the same block, with the same value for each property a player sets by placing it (facing,
 axis, top or bottom half, slab type, door hinge, bed part, attach face and rotation), and any value for the properties
-the world sets (connections, stair shape, waterlogged, powered, open, lit, age, distance and the like). A block that
+the world sets (connections, stair shape, waterlogged, powered, open, lit, age, distance and the like). A closed trapdoor is
+the one exception to facing: it fills its ghost block whichever way it faces (2143 Q1 A), and an open one still has to
+face the planned way. A block that
 goes several to a spot (candles, sea pickles, snow layers, turtle eggs, pink petals and leaf litter) fills its ghost
 block only at the same count (823 Q1 B): the ghost block of 4 candles stays until the 4th candle goes in. A shape takes
 each block's connections from the real world as it was when the shape was drawn (`EffortlessShapes.place`, through
@@ -3763,7 +3765,8 @@ upside down, a log on another axis, a door with the other hinge or its other hal
 another face, a sign turned another way and a hopper, piston, dripstone tip and crafter facing another way stay; a
 stair of another shape or waterlogged, a fence or wall with other connections, a waterlogged slab, a crop of another
 age, an open or powered door, an occupied bed, a lit furnace and an extended piston fill it; a top or double slab
-doesn't fill a bottom one; air fills nothing; and for each of candles, sea pickles, snow layers, turtle eggs, pink
+doesn't fill a bottom one; a closed trapdoor facing any way fills its ghost block, and an open one facing another way or a
+closed one of another half doesn't; air fills nothing; and for each of candles, sea pickles, snow layers, turtle eggs, pink
 petals and leaf litter, a block of another count stays and one of the same count fills. `ThroughWallsTest` covers
 which ghost blocks draw through walls: over air, cave air, water or lava light blue, over another block red, over the
 same block facing another way orange, and over the same block, or with no ghost block, nothing; the range, a block 10
