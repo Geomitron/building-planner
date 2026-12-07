@@ -1,8 +1,8 @@
 name = "Building Planner"
-filename = "building-planner-0.11.1.jar"
+filename = "building-planner-0.11.2.jar"
 side = "both"
 
 [download]
-url = "https://github.com/Geomitron/building-planner/releases/download/building-planner-0.11.1/building-planner-0.11.1.jar"
+url = "https://github.com/Geomitron/building-planner/releases/download/building-planner-0.11.2/building-planner-0.11.2.jar"
 hash-format = "sha256"
-hash = "3225c8d58417b291916e9dcae34a6f2390600ee3c1cb1eef7cb715dbc4ee3757"
+hash = "bf8cf850c1ea7397e57e708cb57e4fb00115a2100d25a875f8a37fb2cee66d92"
